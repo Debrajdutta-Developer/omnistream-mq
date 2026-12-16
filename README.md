@@ -1,5 +1,14 @@
 # OmniStream MQ
 
+OmniStream MQ is an experimental Java 21 message-broker prototype with a custom frame format, local broker/client networking, and file-backed log/index experiments.
+
+## Security and operational limitations
+
+- The broker exposes a TCP listener. The current project does not provide production-grade client authentication or TLS; do not expose it to an untrusted network.
+- Treat protocol handling, consumer-group coordination, persistence, replay, and delivery semantics as experimental until independently verified under failure and concurrency testing.
+- This is not a Kafka-compatible or production-ready message broker. Use disposable local test data only.
+
+
 ## Overview
 OmniStream MQ is a high-performance, lightweight enterprise message queue and event streaming broker implemented from scratch in pure Java 21. Designed specifically for systems engineers and distributed infrastructure architects, OmniStream MQ addresses the gap between heavy, complex external cluster management systems and raw, unreliable socket protocols. It delivers multiplexed consumer subscriptions, explicit acknowledgment persistence, dead-letter queue routing, and deterministic message replay within a single standalone runtime.
 
